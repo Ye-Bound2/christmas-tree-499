@@ -113,7 +113,7 @@ body.landscape-rotated #scene {
   font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", "URW Chancery L", "Brush Script MT", "Segoe Script", "Long Cang", "STKaiti", "Kaiti SC", "KaiTi", cursive;
   font-style: normal;
   font-weight: 400;
-  font-size: clamp(30px, calc(4 * var(--view-w)), 60px);
+  font-size: clamp(15px, calc(2 * var(--view-w)), 30px);
   line-height: 1.25;
   letter-spacing: 0.025em;
   color: var(--greeting-color);
@@ -770,7 +770,7 @@ select:focus-visible,
     max-width: calc(92 * var(--view-w));
     margin: 0 auto;
     text-align: center;
-    font-size: clamp(30px, calc(8.4 * var(--view-w)), 44px);
+    font-size: clamp(15px, calc(4.2 * var(--view-w)), 22px);
   }
 
   .hint {
@@ -1241,7 +1241,7 @@ a.tool-btn {
   font-family: "STKaiti", "Kaiti SC", "KaiTi", "Songti SC", "STSong", "FangSong", "Noto Serif SC", Georgia, serif;
   font-style: normal;
   font-weight: 400;
-  font-size: clamp(20px, calc(2.2 * var(--view-w)), 30px);
+  font-size: clamp(10px, calc(1.1 * var(--view-w)), 15px);
   color: var(--greeting-color);
   text-shadow: var(--greeting-shadow);
   margin-bottom: 14px;
