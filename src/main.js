@@ -1,3 +1,4 @@
+import { createPresentation } from './presentation.js';
 import { setupMusic } from './music.js';
 import './style.css';
 import { Experience } from './scene/Experience.js';
@@ -19,6 +20,10 @@ async function start() {
   const sound = setupMusic();
   let controls = null;
   let landscape;
+  const presentation = createPresentation(
+    mode => experience.setMode(mode),
+    () => controls?.showTapGreeting()
+  );
   const syncPlayback = () => landscape?.setPlaying(
     !experience.introCompleted || Boolean(controls?.openingPlaying) || experience.photoFireworks.playing
   );
@@ -30,12 +35,13 @@ async function start() {
     onError: (msg) => showFatalError(msg),
     onIntroStart: () => {
       document.body.classList.add('intro-pending');
+      presentation.stop();
       controls?.cancelIntroPoetry();
       syncPlayback();
     },
     onIntroReveal: () => document.body.classList.remove('intro-pending'),
     onIntroComplete: () => {
-      controls?.playIntroPoetry();
+      presentation.start();
       syncPlayback();
 
     },
@@ -44,7 +50,7 @@ async function start() {
 
     },
     onReticleUpdate: (st) => controls?.updateReticle(st),
-    onCanvasTap: () => landscape?.toggleControls(),
+    onCanvasTap: () => presentation.tap(performance.now()),
     onPhotoFireworksChange: (playing, failed) => {
       controls?.syncPhotoFireworksUI(playing, failed);
       syncPlayback();

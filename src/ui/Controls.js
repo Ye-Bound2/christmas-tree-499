@@ -10,9 +10,9 @@ import {
   exitFullscreen,
 } from './MobileLandscape.js';
 
-const GREETING_STORAGE_KEY = 'vv_tree_20261224_greeting';
-const BLESSING_STORAGE_KEY = 'vv_tree_20261224_blessing';
-const DEFAULT_GREETING = '黄倩：圣诞快乐！';
+const GREETING_STORAGE_KEY = 'vv_tree_20261225_greeting';
+const BLESSING_STORAGE_KEY = 'vv_tree_20261225_blessing';
+const DEFAULT_GREETING = '黄倩：圣诞快乐';
 
 const DEFAULT_BLESSING = {
   to: DEFAULT_GREETING,
@@ -526,6 +526,10 @@ export class Controls {
     }
   }
 
+  showTapGreeting() {
+    this.finale.play({ fireworkText: this.savedGreeting }, () => {}, { instant: true });
+  }
+
   playFireworksWithoutPhotos(complete) {
     this.plainFireworksActive = true;
     this.finale.play(this.blessing, complete, { standalone: true });
@@ -893,7 +897,7 @@ export class Controls {
       localStorage.setItem(BLESSING_STORAGE_KEY, JSON.stringify(this.blessing));
       this.closeBlessingModal();
       if (this.experience.mode !== 'TREE') this.experience.setMode('TREE');
-      if (this.experience.introCompleted) this.playIntroPoetry();
+      if (this.experience.introCompleted) this.showTapGreeting();
     });
     this.btnPhotoClose?.addEventListener('click', () => this.closePhotoModal());
     this.photoModal?.addEventListener('click', (e) => {

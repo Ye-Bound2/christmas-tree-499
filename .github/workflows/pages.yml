@@ -46,7 +46,7 @@ jobs:
             if(!response.ok() || !(await page.title()).includes('VV'))throw Error('Unexpected page');
             await page.waitForFunction(()=>!document.body.classList.contains('intro-pending') && document.querySelector('#scene').width>1, null, {timeout:90000});
             if(await page.locator('#webgl-error').isVisible())throw Error('WebGL failed');
-            if ((await page.locator('#greeting').textContent()).trim() !== '黄倩：圣诞快乐！' ||
+            if ((await page.locator('#greeting').textContent()).trim() !== '黄倩：圣诞快乐' ||
                 (await page.locator('.vv-credit').textContent()).trim() !== 'VV定制') throw Error('Unexpected greeting or credit');
             const pixels=await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
               const c=document.createElement('canvas');c.width=80;c.height=160;
@@ -60,6 +60,17 @@ jobs:
             await page.locator('#btn-sound').evaluate(b=>b.click());
             if(!await bgm.evaluate(a=>a.paused))throw Error('Pause failed');
             }
+            if (await page.locator('#btn-toolbar-show').isVisible()) throw Error('Settings visible');
+            await page.waitForFunction(()=>document.querySelector('#greeting').classList.contains('greeting-hidden'),null,{timeout:30000});
+            if (await page.locator('#blessing-finale').isVisible() || await page.locator('#intro-poetry').isVisible()) throw Error('Unexpected automatic greeting');
+            await page.waitForFunction(()=>!document.querySelector('#greeting').classList.contains('greeting-hidden'),null,{timeout:15000});
+            await page.evaluate(()=>{
+              const canvas=document.querySelector('#scene');
+              for(let i=0;i<3;i++){
+                for(const type of ['pointerdown','pointerup'])canvas.dispatchEvent(new PointerEvent(type,{pointerId:42,clientX:160,clientY:420,bubbles:true,pointerType:'touch'}));
+              }
+            });
+            await page.locator('#blessing-finale[aria-label="黄倩：圣诞快乐"]:visible').waitFor({timeout:4000});
             console.log('Bright pixels:',pixels);
             if(!pixels)throw Error('No lit particles');
           } finally {await browser.close()}

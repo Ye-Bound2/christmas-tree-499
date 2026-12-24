@@ -1472,3 +1472,5 @@ body.intro-pending .vv-credit,body.mobile-playback .vv-credit{visibility:hidden}
 }
 
 #btn-sound[hidden]{ display:none !important; }
+
+#btn-toolbar-show { display: none !important; }

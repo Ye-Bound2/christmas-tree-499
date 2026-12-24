@@ -253,7 +253,7 @@ export class BlessingFinale {
     this.canvas.hidden = true;
   }
 
-  play(blessing, complete, { standalone = false } = {}) {
+  play(blessing, complete, { standalone = false, instant = false } = {}) {
     this.cancel();
     const ctx = this.canvas.getContext('2d');
     if (!ctx) {
@@ -284,7 +284,7 @@ export class BlessingFinale {
     const centerBurst = reduced ? null : makeBurst(
       0.5, 0.49, standalone ? bursts.at(-1).start + 0.95 : CENTER_BURST_START, GOLD, amber, 1, 304
     );
-    const textStart = centerBurst ? centerBurst.start + 0.30 : 0;
+    const textStart = !instant && centerBurst ? centerBurst.start + 0.30 : 0;
     let width = 0;
     let height = 0;
     let labels, previous, theme, letterSpark;
