@@ -1,3 +1,4 @@
+import { setupMusic } from './music.js';
 import './style.css';
 import { Experience } from './scene/Experience.js';
 import { HandController } from './interaction/HandController.js';
@@ -15,6 +16,7 @@ function showFatalError(msg) {
   errorOverlay.classList.remove('hidden');
 }
 async function start() {
+  const sound = setupMusic();
   let controls = null;
   let landscape;
   const syncPlayback = () => landscape?.setPlaying(
@@ -81,6 +83,7 @@ async function start() {
   });
 
   controls = new Controls({
+    sound,
     experience,
     handController,
     photoStore,

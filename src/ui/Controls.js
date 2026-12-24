@@ -81,7 +81,7 @@ export class Controls {
     this.finale = new BlessingFinale(
       document.getElementById('blessing-finale'),
       () => this.experience.targetTheme,
-      (type, detail) => this.sound?.playFireworkEvent(type, detail)
+      (type, detail) => this.sound?.playFireworkEvent?.(type, detail)
     );
     this.plainFireworksActive = false;
     this._fontPreloadKey = '';
@@ -407,7 +407,7 @@ export class Controls {
       btn.addEventListener('click', () => {
         this.experience.setTheme(id);
         this.applyThemeUI(id);
-        this.sound?.playSfx('theme');
+        this.sound?.playSfx?.('theme');
       });
       this.themeGroup.appendChild(btn);
       this.themeButtons.set(id, btn);
@@ -772,11 +772,11 @@ export class Controls {
       this.btnSound.setAttribute('aria-pressed', String(on));
       this.btnSound.setAttribute(
         'aria-label',
-        playing ? '关闭音乐与音效' : pending ? '音乐已默认开启，点击开始播放' : '开启音乐与音效'
+        playing ? '关闭背景音乐' : pending ? '音乐已默认开启，点击开始播放' : '开启背景音乐'
       );
       this.btnSound.title = pending
         ? `音乐已默认开启，点击开始播放${trackName ? ` · ${trackName}` : ''} (M)`
-        : `${playing ? '关闭' : '开启'}音乐与音效${trackName ? ` · ${trackName}` : ''} (M)`;
+        : `${playing ? '关闭' : '开启'}背景音乐${trackName ? ` · ${trackName}` : ''} (M)`;
     }
     if (playing && this._autoplayHintActive && this.hintEl?.classList.contains('is-toast')) {
       this._autoplayHintActive = false;
@@ -790,7 +790,7 @@ export class Controls {
   }
 
   async _switchTrack() {
-    const track = await this.sound?.nextTrack();
+    const track = await this.sound?.nextTrack?.();
     if (track?.name) this._showToast(`正在播放：${track.name}`);
   }
 
@@ -839,7 +839,7 @@ export class Controls {
       const nextMode = this.experience.mode === 'TREE' ? 'SCATTER' : 'TREE';
       this.experience.setMode(nextMode);
       this.syncModeUI();
-      this.sound?.playSfx(nextMode === 'SCATTER' ? 'explode' : 'gather');
+      this.sound?.playSfx?.(nextMode === 'SCATTER' ? 'explode' : 'gather');
     });
     this.btnPhotoFireworks.addEventListener('click', () => {
       if (this.experience.photoFireworks.playing) {
@@ -958,7 +958,7 @@ export class Controls {
       const prevMode = this.experience.mode;
       this.experience.resetView();
       this.syncModeUI();
-      if (prevMode !== 'TREE') this.sound?.playSfx('gather');
+      if (prevMode !== 'TREE') this.sound?.playSfx?.('gather');
     });
 
     this.btnFull.addEventListener('click', () => this._toggleFullscreen());
@@ -1015,17 +1015,17 @@ export class Controls {
         const nextMode = this.experience.mode === 'TREE' ? 'SCATTER' : 'TREE';
         this.experience.setMode(nextMode);
         this.syncModeUI();
-        this.sound?.playSfx(nextMode === 'SCATTER' ? 'explode' : 'gather');
+        this.sound?.playSfx?.(nextMode === 'SCATTER' ? 'explode' : 'gather');
       } else if (k === 't' || k === '1') {
         const prevMode = this.experience.mode;
         this.experience.setMode('TREE');
         this.syncModeUI();
-        if (prevMode !== 'TREE') this.sound?.playSfx('gather');
+        if (prevMode !== 'TREE') this.sound?.playSfx?.('gather');
       } else if (k === 'r') {
         const prevMode = this.experience.mode;
         this.experience.resetView();
         this.syncModeUI();
-        if (prevMode !== 'TREE') this.sound?.playSfx('gather');
+        if (prevMode !== 'TREE') this.sound?.playSfx?.('gather');
       } else if (k === 'i') {
         this.experience.replayIntro();
         this.syncModeUI();

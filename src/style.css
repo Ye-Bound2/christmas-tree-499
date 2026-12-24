@@ -1463,3 +1463,12 @@ body.gesture-active .sound-toggle {
 body.intro-pending .vv-credit,body.mobile-playback .vv-credit{visibility:hidden}
 #tree-share-content canvas{display:block;margin:12px auto;border-radius:10px;max-width:100%;height:auto!important}
 #tree-share-content input{width:100%;font-size:16px;margin:8px 0;padding:8px}
+
+#btn-sound.pending::after {
+  content: '轻触播放音乐';
+  position:absolute;right:39px;white-space:nowrap;
+  font:12px system-ui;color:#ffe7bf;background:#150d1abc;
+  padding:5px 9px;border-radius:16px;pointer-events:none;
+}
+
+#btn-sound[hidden]{ display:none !important; }

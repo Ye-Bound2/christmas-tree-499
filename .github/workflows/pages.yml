@@ -34,6 +34,7 @@ jobs:
           PAGE_URL: ${{ steps.publish.outputs.page_url }}
         run: |
           npm install --no-save --no-audit --no-fund playwright-core@1.56.1
+          if compgen -G '*.wav' || compgen -G '*.mp3' || compgen -G '*.m4a'; then export HAS_MUSIC=yes; fi
           node --input-type=module <<'JS'
           import { chromium } from 'playwright-core';
           const browser = await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
@@ -52,6 +53,13 @@ jobs:
               const ctx=c.getContext('2d');ctx.drawImage(document.querySelector('#scene'),0,0,80,160);
               resolve(ctx.getImageData(0,0,80,160).data.filter((v,i)=>i%4===0&&v>60).length);
             })));
+            if (process.env.HAS_MUSIC === 'yes') {
+            const bgm=page.locator('#bgm');
+            if (await bgm.evaluate(a=>a.paused)) await page.touchscreen.tap(180,420);
+            await page.waitForFunction(()=>{ const a=document.querySelector('#bgm');return a.loop && !a.paused && a.currentTime>0.15; },null,{timeout:15000});
+            await page.locator('#btn-sound').evaluate(b=>b.click());
+            if(!await bgm.evaluate(a=>a.paused))throw Error('Pause failed');
+            }
             console.log('Bright pixels:',pixels);
             if(!pixels)throw Error('No lit particles');
           } finally {await browser.close()}
