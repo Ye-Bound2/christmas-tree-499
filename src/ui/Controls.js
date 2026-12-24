@@ -10,14 +10,14 @@ import {
   exitFullscreen,
 } from './MobileLandscape.js';
 
-const GREETING_STORAGE_KEY = 'vv_tree_greeting';
-const BLESSING_STORAGE_KEY = 'vv_tree_blessing';
-const DEFAULT_GREETING = 'Merry Christmas';
+const GREETING_STORAGE_KEY = 'vv_tree_20261224_greeting';
+const BLESSING_STORAGE_KEY = 'vv_tree_20261224_blessing';
+const DEFAULT_GREETING = '黄倩：圣诞快乐！';
 
 const DEFAULT_BLESSING = {
-  to: '致，正在看这棵树的你',
-  lines: ['把这一晚的星光，', '都挂在了树上。', '愿你回家的路上有灯，', '推开门，有人等你吃饭。', '圣诞快乐！'],
-  sender: 'VV', fireworkText: '圣诞快乐',
+  to: DEFAULT_GREETING,
+  lines: [],
+  sender: '', fireworkText: DEFAULT_GREETING,
 };
 
 export class Controls {
@@ -877,7 +877,7 @@ export class Controls {
       this.inputBlessingTo.value = DEFAULT_BLESSING.to;
       this.inputBlessingBody.value = DEFAULT_BLESSING.lines.join('\n');
       this.inputBlessingSender.value = '';
-      this.inputBlessingFirework.value = '';
+      this.inputBlessingFirework.value = DEFAULT_GREETING;
     });
     this.btnBlessingSave?.addEventListener('click', () => {
       const to = this.inputBlessingTo.value.trim();

@@ -45,6 +45,8 @@ jobs:
             if(!response.ok() || !(await page.title()).includes('VV'))throw Error('Unexpected page');
             await page.waitForFunction(()=>!document.body.classList.contains('intro-pending') && document.querySelector('#scene').width>1, null, {timeout:90000});
             if(await page.locator('#webgl-error').isVisible())throw Error('WebGL failed');
+            if ((await page.locator('#greeting').textContent()).trim() !== '黄倩：圣诞快乐！' ||
+                (await page.locator('.vv-credit').textContent()).trim() !== 'VV定制') throw Error('Unexpected greeting or credit');
             const pixels=await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
               const c=document.createElement('canvas');c.width=80;c.height=160;
               const ctx=c.getContext('2d');ctx.drawImage(document.querySelector('#scene'),0,0,80,160);
